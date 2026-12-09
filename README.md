@@ -38,32 +38,43 @@
 ## Fonctionnalités
 
 - **Trois étapes** : un dossier, une étiquette, une console. PKG Express s’occupe du reste.
+
 - **Étiquette remplie toute seule** : titre, TITLE_ID et version sont lus dans `PARAM.SFO`. Le Content ID est repris de
   `PARAM.SFO`, ou construit avec le début réglé dans les paramètres (`EP0001` par défaut), le TITLE_ID et le titre ; son
   format (36 caractères) est contrôlé pendant la saisie.
+
 - **Inspection du dossier** avant l’emballage : `PARAM.SFO`, `ICON0.PNG`, `PIC1.PNG`, `EBOOT.BIN`, `USRDIR` et
   `SND0.AT3`.
+
 - **Deux formats** : PKG **retail** (finalisé) pour une PS3 avec CFW ou HEN, ou PKG **debug** pour RPCS3 et les consoles
   de développement.
+
 - **Vérifié de bout en bout** (vérification activée par défaut) : structure du paquet, sommes de contrôle et chaque
   fichier relu dans le PKG puis comparé au dossier du jeu.
+
 - **Ton dossier n’est jamais modifié** : le PKG est créé à côté (par défaut) ou dans le dossier de ton choix, jamais
   dedans.
+
 - **Pause, reprise et annulation**, avec l’avancement, le temps restant et un journal.
+
 - **Envoi sur la PS3 par FTP** (webMAN MOD ou multiMAN), à la demande ou tout seul après la création.
+
 - **Finalisation d’un PKG debug** en PKG retail.
+
 - **Historique** des PKG créés, avec recherche et export CSV.
+
 - **Interface en trois langues** : français, anglais et espagnol ; thème **Clair**, **Sombre** ou **Système** (qui suit
   Windows).
+
 - **Mises à jour signées**, recherchées au démarrage et installées quand tu le demandes.
 
 ## Aperçu
 
 <p align="center">
-  <img src="apercu-accueil.png" alt="Accueil : glisse ton dossier de jeu" width="49%">
-  <img src="apercu-etiquette.png" alt="Étiquette remplie depuis PARAM.SFO, et inspection du dossier" width="49%">
-  <img src="apercu-emballage.png" alt="Emballage terminé, avec le journal" width="49%">
-  <img src="apercu-termine.png" alt="PKG prêt à installer, avec ses trois vérifications" width="49%">
+  <img src="https://zupimages.net/up/26/50/cg8c.png" alt="Accueil : glisse ton dossier de jeu" width="49%">
+  <img src="https://zupimages.net/up/26/50/58ru.png" alt="Étiquette remplie depuis PARAM.SFO, et inspection du dossier" width="49%">
+  <img src="https://zupimages.net/up/26/50/ii2t.png" alt="Emballage terminé, avec le journal" width="49%">
+  <img src="https://zupimages.net/up/26/50/8lqe.png" alt="PKG prêt à installer, avec ses trois vérifications" width="49%">
 </p>
 
 <p align="center"><i>Captures faites avec un jeu d’exemple.</i></p>
@@ -73,6 +84,7 @@
 1. Ouvre la [dernière version](https://github.com/INF3CONxR7/PKG_Express/releases/latest) et télécharge
    **`PKGExpress-win-x64.zip`**. Le fichier `.zip.sig` sert au programme de mise à jour, et les archives **Source code**
    contiennent le code source : inutile de les télécharger pour utiliser l’application.
+
 2. Extrais l’archive à l’endroit de ton choix, par exemple dans Documents ou sur le Bureau : tu obtiens le dossier
    **`PKGExpress-win-x64`**. Garde `PKG Express.exe` et `PKG Express Update.exe` ensemble, sans les renommer : le second
    installe les mises à jour.
@@ -88,6 +100,7 @@
       ├─ IBMPlexMono-OFL.txt
       └─ SpaceGrotesk-OFL.txt
    ```
+
 3. Lance **`PKG Express.exe`**. L’application s’ouvre en français : pour changer de langue, clique sur la roue dentée en
    haut à droite (**Paramètres**), puis sur **Général** ; choisis ta langue dans la liste **Langue** et clique sur
    **Enregistrer**.
@@ -105,11 +118,13 @@ rangée dans un dossier protégé comme `C:\Program Files`.
    dossier qui contient `PARAM.SFO`, par exemple `PS3_GAME`, ou `NPEB01899` pour un jeu rangé sous son TITLE_ID. Le
    dossier qui contient `PS3_GAME` est accepté aussi : c’est alors `PS3_GAME` qui est emballé, sans conversion. Un
    projet exporté depuis MC3 Toolkit se dépose tel quel.
+
 2. **Étiquette** : vérifie ce qui a été lu. Le Content ID doit faire 36 caractères au format
    `XX0000-TITLEID00_00-NOMDUPAQUET00000` : la pastille **VALIDE** le confirme. Le dossier d’installation, le type de
    contenu et le DRM (Gratuit par défaut) se changent aussi. À droite, l’**inspection du dossier** signale ce qui manque
    ou peut poser problème (icône, EBOOT, musique du menu…). Sans `PARAM.SFO`, le dossier est accepté, mais tu dois
    compléter l’étiquette toi-même. Clique ensuite sur **Continuer**.
+
 3. **Destination** : choisis la console.
 
    | Choix | PKG créé | Pour |
@@ -122,6 +137,7 @@ rangée dans un dossier protégé comme `C:\Program Files`.
    champ **Nom du fichier**. La taille du PKG et une durée estimée s’affichent avant l’emballage. L’interrupteur
    **Vérifier le PKG une fois créé** est allumé par défaut : s’il est éteint, le PKG n’est pas relu, et son tampon
    indique **NON VÉRIFIÉ**. Clique ensuite sur **Créer le PKG**.
+
 4. **Emballage** : suis l’avancement et le journal. Tu peux cliquer sur **Mettre en pause**, puis sur **Reprendre**, ou
    sur **Annuler** : le PKG en cours n’est alors pas gardé. À 100 %, clique sur **Voir le PKG**.
 
@@ -134,7 +150,9 @@ vérification n’est pas gardé. **Ouvrir le dossier** affiche le PKG dans l’
 **PS3 avec CFW ou HEN** (PKG retail ; un PKG debug se [finalise](#finaliser-un-pkg-debug) d’abord) :
 
 1. Copie le PKG à la racine d’une clé USB formatée en FAT32.
+
 2. Branche la clé sur la PS3, puis ouvre le gestionnaire de paquets.
+
 3. Installe le PKG : un jeu apparaît ensuite dans la colonne **Jeu** du menu ; un thème se choisit dans
    **Paramètres › Paramètres des thèmes** ; des données complètent le jeu déjà installé.
 
@@ -152,14 +170,18 @@ réseau.
 1. **Paramètres › Envoi FTP** : tape l’**adresse IP de la PS3** (elle est visible dans les paramètres réseau de la
    console), clique sur **Tester**, puis sur **Enregistrer**. Le port (21) et le dossier sur la console
    (`/dev_hdd0/packages`) conviennent le plus souvent.
+
 2. Sur l’écran **Ton PKG est prêt**, clique sur **Envoyer sur la PS3 par FTP…** : l’avancement s’affiche, et l’envoi
    peut être annulé. À la fin, PKG Express contrôle la taille de la copie si la console sait la donner.
+
 3. Installe ensuite le PKG depuis le gestionnaire de paquets de la console.
 
 - **Envoyer après création** (même section, désactivé par défaut) : quand ce réglage est activé, chaque nouveau PKG
   retail part tout seul dès qu’il est vérifié ; un PKG non vérifié ne part pas.
+
 - Seul le PKG retail que tu viens de créer ou de finaliser s’envoie, à la main depuis l’écran **Ton PKG est prêt**, ou
   tout seul juste après l’emballage : ni un PKG debug, ni un PKG plus ancien (la page Historique n’envoie rien).
+
 - La connexion est anonyme : PKG Express ne demande et ne garde aucun mot de passe.
 
 ## Finaliser un PKG debug
@@ -168,7 +190,9 @@ Le bouton **Finaliser un PKG debug**, en haut à droite de l’accueil, transfor
 PS3 avec CFW ou HEN :
 
 1. choisis le PKG debug ;
+
 2. choisis où enregistrer le PKG finalisé : par défaut à côté du PKG debug, avec `_retail` à la fin du nom ;
+
 3. PKG Express le finalise, puis vérifie le PKG finalisé : ses données doivent être identiques à celles du PKG debug,
    sinon il n’est pas gardé.
 
@@ -179,14 +203,18 @@ Le PKG debug n’est jamais modifié.
 - La carte **Derniers colis**, sur l’accueil, montre les derniers PKG créés, et la page **Historique** (l’horloge, en
   haut à droite) les liste, avec leur console, leur taille et leur date. La page Historique a une recherche (titre,
   TITLE_ID, Content ID ou nom du fichier) et ouvre le dossier d’un PKG.
+
 - La page **Paramètres** (la roue dentée) compte six sections : Général, Emballage, Contrôles, Envoi FTP, Historique
   et Mises à jour. Un changement s’applique dès que tu cliques sur **Enregistrer**, sans redémarrer. Tu y règles par
   exemple :
   - la langue et le thème (**Clair**, **Sombre** ou **Système**, qui suit Windows) ;
+  
   - la console par défaut, le dossier de sortie (**À côté du dossier source** ou **Toujours le même dossier**) et le
     modèle du nom du fichier (`{TITRE}`, `{TITLE_ID}`, `{VERSION}`, `{CONSOLE}`) : ajoute `{CONSOLE}` pour qu’un PKG
     retail et un PKG debug du même jeu ne portent pas le même nom ;
+  
   - le début du Content ID (`EP0001` par défaut) et ce que l’inspection du dossier contrôle ;
+ 
   - l’historique : export CSV, **Tout effacer** (vide la liste sans supprimer aucun PKG), nettoyage automatique (après
     90 jours par défaut, après 30 jours ou jamais) et la **Copie de l’étiquette**, désactivée par défaut (un fichier
     `.json` à côté de chaque PKG créé depuis un dossier).
@@ -196,10 +224,13 @@ Le PKG debug n’est jamais modifié.
 - Au démarrage (réglage **Rechercher au démarrage**, activé par défaut) ou avec **Rechercher**, dans Paramètres › Mises
   à jour, PKG Express regarde sur GitHub si une nouvelle version est publiée. Le canal **Stable** (par défaut) ne
   propose que les versions finales ; le canal **Bêta** propose aussi les préversions.
+
 - Si une nouvelle version est trouvée, **« Mise à jour X.Y.Z disponible »** apparaît en haut à droite. Un clic, puis
   **Installer maintenant** : PKG Express se ferme, le programme de mise à jour (`PKG Express Update.exe`) télécharge la
   version, l’installe en gardant une sauvegarde pour revenir en arrière en cas d’erreur, puis relance l’application.
+
 - Chaque version est **signée** : une version dont la signature est absente ou invalide est refusée.
+
 - Aucun droit d’administrateur n’est demandé, sauf si l’application est installée dans un dossier protégé comme
   `C:\Program Files`.
 
@@ -241,14 +272,18 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
 - **PKG Express** : © 2026 INF3C7ONxR7. Logiciel libre sous licence **GPL-3.0** ([`LICENSE`](../LICENSE)) : tu peux
   l’utiliser, l’étudier, le modifier et le redistribuer selon cette licence. Le code source complet est dans ce dépôt,
   et chaque version publiée a le sien (archives **Source code**).
+
 - **Moteur [PkgLens](https://github.com/primetime43/PkgLens)** (PkgLens.Core 1.1.0, par primetime43, GPL-3.0) : lecture
   du dossier de jeu, création, vérification et finalisation des PKG. C’est en raison de sa licence que PKG Express est
   lui aussi sous GPL-3.0.
+
 - **[BouncyCastle](https://www.bouncycastle.org)** 2.6.2 (licence de type MIT) et
   **[SharpCompress](https://github.com/adamhathcock/sharpcompress)** 0.50.0 (MIT), utilisés par PkgLens.Core.
+
 - **Polices** [Space Grotesk](https://github.com/floriankarsten/space-grotesk) et
   [IBM Plex Mono](https://github.com/IBM/plex) (SIL Open Font License 1.1) ; **icônes**
   [Lucide](https://github.com/lucide-icons/lucide) (ISC, et MIT pour celles issues de Feather).
+
 - Le détail de chaque composant et de sa licence est dans [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md), livré
   avec l’application.
 
