@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://zupimages.net/up/26/50/gkv5.png" alt="Logo de PKG Express" width="128">
+  <img src="logo.png" alt="Logo de PKG Express" width="128">
 </p>
 
 <h1 align="center">PKG Express</h1>
@@ -12,7 +12,6 @@
 <p align="center">
   <a href="https://github.com/INF3CONxR7/PKG_Express/releases/latest"><img src="https://img.shields.io/github/v/release/INF3CONxR7/PKG_Express?label=t%C3%A9l%C3%A9charger&color=FF5B23" alt="Télécharger"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 et 11">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-blue" alt="Licence GPL-3.0"></a>
   <a href="https://discord.gg/TbFYvqsh5z"><img src="https://img.shields.io/badge/Discord-rejoindre-5865F2?logo=discord&logoColor=white" alt="Serveur Discord"></a>
 </p>
 
@@ -28,7 +27,9 @@
 - [Envoyer le PKG par FTP](#envoyer-le-pkg-par-ftp)
 - [Finaliser un PKG debug](#finaliser-un-pkg-debug)
 - [Historique et paramètres](#historique-et-paramètres)
+- [Raccourcis clavier](#raccourcis-clavier)
 - [Mises à jour](#mises-à-jour)
+- [Activité Discord](#activité-discord)
 - [En cas de problème](#en-cas-de-problème)
 - [Désinstaller](#désinstaller)
 - [Crédits et licences](#crédits-et-licences)
@@ -43,8 +44,12 @@
   `PARAM.SFO`, ou construit avec le début réglé dans les paramètres (`EP0001` par défaut), le TITLE_ID et le titre ; son
   format (36 caractères) est contrôlé pendant la saisie.
 
+- **Icônes de la PS3 dans les titres** : les « emojis » d’un titre lu dans `PARAM.SFO` (bouton PS, flamme, trophées…),
+  des icônes que la console dessine elle-même, s’affichent comme sur la PS3 (une icône animée reste fixe).
+
 - **Inspection du dossier** avant l’emballage : `PARAM.SFO`, `ICON0.PNG`, `PIC1.PNG`, `EBOOT.BIN`, `USRDIR` et
-  `SND0.AT3`.
+  `SND0.AT3`. Les miniatures d’`ICON0.PNG` et de `PIC1.PNG` s’ouvrent en grand, et un bouton lecture / pause fait
+  écouter la musique du menu (`SND0.AT3`, en ATRAC3 comme en ATRAC3plus).
 
 - **Deux formats** : PKG **retail** (finalisé) pour une PS3 avec CFW ou HEN, ou PKG **debug** pour RPCS3 et les consoles
   de développement.
@@ -68,13 +73,20 @@
 
 - **Mises à jour signées**, recherchées au démarrage et installées quand tu le demandes.
 
+- **Activité Discord** : ton profil Discord peut montrer l’écran ouvert et le nombre de PKG créés, jamais le nom d’un
+  jeu ni un chemin.
+
+- **Au clavier aussi** : Entrée lance l’action principale de l’écran, Échap revient en arrière, Tab passe d’un contrôle
+  à l’autre, entouré d’un contour bleu. Les lecteurs d’écran, comme le Narrateur de Windows, reçoivent le nom des
+  boutons et des champs, et les annonces importantes.
+
 ## Aperçu
 
 <p align="center">
-  <img src="https://zupimages.net/up/26/50/cg8c.png" alt="Accueil : glisse ton dossier de jeu" width="49%">
-  <img src="https://zupimages.net/up/26/50/58ru.png" alt="Étiquette remplie depuis PARAM.SFO, et inspection du dossier" width="49%">
-  <img src="https://zupimages.net/up/26/50/ii2t.png" alt="Emballage terminé, avec le journal" width="49%">
-  <img src="https://zupimages.net/up/26/50/8lqe.png" alt="PKG prêt à installer, avec ses trois vérifications" width="49%">
+  <img src="apercu-accueil.png" alt="Accueil : glisse ton dossier de jeu" width="49%">
+  <img src="apercu-etiquette.png" alt="Étiquette remplie depuis PARAM.SFO, et inspection du dossier avec les miniatures d’ICON0.PNG et de PIC1.PNG" width="49%">
+  <img src="apercu-emballage.png" alt="Emballage terminé, avec le journal" width="49%">
+  <img src="apercu-termine.png" alt="PKG prêt à installer, avec ses trois vérifications" width="49%">
 </p>
 
 <p align="center"><i>Captures faites avec un jeu d’exemple.</i></p>
@@ -82,32 +94,42 @@
 ## Installation
 
 1. Ouvre la [dernière version](https://github.com/INF3CONxR7/PKG_Express/releases/latest) et télécharge
-   **`PKGExpress-win-x64.zip`**. Le fichier `.zip.sig` sert au programme de mise à jour, et les archives **Source code**
-   contiennent le code source : inutile de les télécharger pour utiliser l’application.
+   **`PKGExpress-win-x64.zip`**. Les autres fichiers de la version sont inutiles pour utiliser l’application : le
+   fichier `.zip.sig` sert au programme de mise à jour, et `PKG_Express.Atrac3Plus-source.zip` contient les sources du
+   décodeur ATRAC3plus (licence LGPL). Les archives **Source code**, que GitHub ajoute à chaque version, ne contiennent
+   que cette page.
 
 2. Extrais l’archive à l’endroit de ton choix, par exemple dans Documents ou sur le Bureau : tu obtiens le dossier
-   **`PKGExpress-win-x64`**. Garde `PKG Express.exe` et `PKG Express Update.exe` ensemble, sans les renommer : le second
-   installe les mises à jour.
+   **`PKGExpress-win-x64`**. Garde-le tel quel, avec ses sous-dossiers `Audio` et `licenses`, sans renommer ses
+   fichiers : `PKG Express Update.exe` installe les mises à jour, et le dossier `Audio` sert à écouter la musique du
+   menu des jeux.
 
    ```
    PKGExpress-win-x64\
-   ├─ PKG Express.exe              l’application
-   ├─ PKG Express Update.exe       programme de mise à jour
-   ├─ LICENSE                      licence GPL-3.0 de PKG Express
-   ├─ THIRD-PARTY-NOTICES.md       composants repris et leurs licences
+   ├─ PKG Express.exe                          l’application
+   ├─ PKG Express Update.exe                   programme de mise à jour
+   ├─ LICENSE                                  licence de PKG Express
+   ├─ THIRD-PARTY-NOTICES.md                   composants repris et leurs licences
+   ├─ Audio\
+   │  ├─ PKG Express Audio.exe                 décodeur ATRAC3 (écoute de SND0.AT3)
+   │  ├─ atrac3.acm                            codec ATRAC3 de Sony
+   │  └─ PKG_Express.Atrac3Plus.dll            décodeur ATRAC3plus
    └─ licenses\
-      ├─ BouncyCastle-LICENSE.md
-      ├─ IBMPlexMono-OFL.txt
-      └─ SpaceGrotesk-OFL.txt
+      ├─ BouncyCastle-LICENSE.md               licence de BouncyCastle
+      ├─ IBMPlexMono-OFL.txt                   licence de la police IBM Plex Mono
+      ├─ PKG_Express.Atrac3Plus-LICENSE.txt    licence LGPL du décodeur ATRAC3plus
+      ├─ PkgLens-LICENSE.txt                   licence GPL-3.0 du moteur PkgLens.Core
+      └─ SpaceGrotesk-OFL.txt                  licence de la police Space Grotesk
    ```
 
-3. Lance **`PKG Express.exe`**. L’application s’ouvre en français : pour changer de langue, clique sur la roue dentée en
-   haut à droite (**Paramètres**), puis sur **Général** ; choisis ta langue dans la liste **Langue** et clique sur
-   **Enregistrer**.
+3. Lance **`PKG Express.exe`** depuis ce dossier. L’application s’ouvre en français : pour changer de langue, clique
+   sur la roue dentée en haut à droite (**Paramètres**), puis sur **Général** ; choisis ta langue dans la liste
+   **Langue** et clique sur **Enregistrer**.
 
 Il faut un PC sous **Windows 10 ou 11 (64 bits)**. Rien d’autre à installer : le runtime .NET est inclus dans les
-exécutables. Aucun droit d’administrateur n’est nécessaire, sauf pour installer une mise à jour si l’application est
-rangée dans un dossier protégé comme `C:\Program Files`.
+exécutables, et le décodeur ATRAC3 du dossier `Audio` se sert du .NET Framework déjà présent dans Windows. Aucun droit
+d’administrateur n’est nécessaire, sauf pour installer une mise à jour si l’application est rangée dans un dossier
+protégé comme `C:\Program Files`.
 
 > **Windows SmartScreen** : les exécutables ne sont pas signés Authenticode, Windows peut donc afficher « Windows a
 > protégé votre ordinateur ». Clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
@@ -116,14 +138,18 @@ rangée dans un dossier protégé comme `C:\Program Files`.
 
 1. **Dossier** : glisse le dossier du jeu sur la fenêtre, ou clique sur **Choisir un dossier** (ou Ctrl + O). C’est le
    dossier qui contient `PARAM.SFO`, par exemple `PS3_GAME`, ou `NPEB01899` pour un jeu rangé sous son TITLE_ID. Le
-   dossier qui contient `PS3_GAME` est accepté aussi : c’est alors `PS3_GAME` qui est emballé, sans conversion. Un
-   projet exporté depuis MC3 Toolkit se dépose tel quel.
+   dossier qui contient `PS3_GAME` est accepté aussi : c’est alors `PS3_GAME` qui est emballé, sans conversion.
 
 2. **Étiquette** : vérifie ce qui a été lu. Le Content ID doit faire 36 caractères au format
    `XX0000-TITLEID00_00-NOMDUPAQUET00000` : la pastille **VALIDE** le confirme. Le dossier d’installation, le type de
    contenu et le DRM (Gratuit par défaut) se changent aussi. À droite, l’**inspection du dossier** signale ce qui manque
    ou peut poser problème (icône, EBOOT, musique du menu…). Sans `PARAM.SFO`, le dossier est accepté, mais tu dois
    compléter l’étiquette toi-même. Clique ensuite sur **Continuer**.
+
+   Dans l’inspection du dossier, clique sur la miniature d’`ICON0.PNG` ou de `PIC1.PNG` pour voir l’image en grand
+   (**Fermer**, Échap ou un clic à côté de l’image la referme). Le bouton rond à droite de `SND0.AT3` joue la musique du
+   menu ; un nouveau clic la met en pause, puis la reprend. Elle est jouée une fois, sans boucle, et s’arrête quand tu
+   quittes l’étiquette ou que tu changes de dossier.
 
 3. **Destination** : choisis la console.
 
@@ -207,17 +233,43 @@ Le PKG debug n’est jamais modifié.
 - La page **Paramètres** (la roue dentée) compte six sections : Général, Emballage, Contrôles, Envoi FTP, Historique
   et Mises à jour. Un changement s’applique dès que tu cliques sur **Enregistrer**, sans redémarrer. Tu y règles par
   exemple :
+
   - la langue et le thème (**Clair**, **Sombre** ou **Système**, qui suit Windows) ;
-  
+
   - la console par défaut, le dossier de sortie (**À côté du dossier source** ou **Toujours le même dossier**) et le
     modèle du nom du fichier (`{TITRE}`, `{TITLE_ID}`, `{VERSION}`, `{CONSOLE}`) : ajoute `{CONSOLE}` pour qu’un PKG
     retail et un PKG debug du même jeu ne portent pas le même nom ;
-  
+
   - le début du Content ID (`EP0001` par défaut) et ce que l’inspection du dossier contrôle ;
- 
+
   - l’historique : export CSV, **Tout effacer** (vide la liste sans supprimer aucun PKG), nettoyage automatique (après
     90 jours par défaut, après 30 jours ou jamais) et la **Copie de l’étiquette**, désactivée par défaut (un fichier
-    `.json` à côté de chaque PKG créé depuis un dossier).
+    `.json` à côté de chaque PKG créé depuis un dossier) ;
+
+  - l’**activité Discord** (Général), activée par défaut : voir [Activité Discord](#activité-discord).
+
+- La carte **À propos** (section Mises à jour, ou la version en bas du panneau de gauche des paramètres) montre la
+  version, l’auteur et ce que fait PKG Express, avec un bouton vers la page GitHub de l’auteur et un autre vers le
+  serveur Discord.
+
+## Raccourcis clavier
+
+| Touche | Action |
+|---|---|
+| `Ctrl+O` | Choisir un dossier de jeu, depuis n’importe quel écran (sauf pendant un emballage ou quand une carte est ouverte). |
+| `Entrée` | Action principale de l’écran : **Choisir un dossier**, **Continuer**, **Créer le PKG**, **Voir le PKG**, **Ouvrir le dossier** ou **Enregistrer**. Sur un bouton, appuie sur ce bouton. |
+| `Échap` | Revient à l’écran d’avant (depuis l’étiquette, la destination, l’historique ou les paramètres) ; jamais pendant un emballage. Dans une carte (question, aperçu d’une image, mise à jour…), la ferme sans rien faire ; pendant un envoi FTP, annule l’envoi. |
+| `Tab` / `Maj+Tab` | Passe au contrôle suivant / précédent, entouré d’un contour bleu. |
+| Flèches | Passent d’un choix à l’autre : consoles, options, sections des paramètres, liste de l’historique. |
+| `Espace` | Appuie sur le bouton (une miniature, le bouton de la musique du menu…), allume ou éteint l’interrupteur, ouvre une liste. |
+| `Ctrl+F` | Historique : va dans la recherche. |
+| `Ctrl+C` | Journal d’emballage : copie tout le journal. |
+
+Sur les boutons, les interrupteurs et les choix, le contour bleu n’apparaît qu’une fois que tu utilises le clavier : avec
+la souris seule, il reste caché, comme ailleurs dans Windows. Un champ de texte, lui, s’entoure de bleu dès qu’il a le
+focus, même après un clic, et une liste déroulante tant qu’elle est ouverte. Après **Historique** ou **Paramètres**, tu
+retrouves le focus là où tu l’avais laissé. Les lecteurs d’écran reçoivent aussi l’avancement de l’emballage et le
+détail de chaque élément (chemin d’un PKG, résultat d’une vérification, explication d’un réglage).
 
 ## Mises à jour
 
@@ -234,15 +286,28 @@ Le PKG debug n’est jamais modifié.
 - Aucun droit d’administrateur n’est demandé, sauf si l’application est installée dans un dossier protégé comme
   `C:\Program Files`.
 
+## Activité Discord
+
+Quand l’application Discord est ouverte sur le PC, PKG Express peut montrer sur ton profil Discord ce que tu fais :
+l’écran ouvert (« Sur l’accueil », « Emballe un PKG »…) et le nombre de PKG créés, avec le logo de PKG Express, un
+chronomètre et un bouton **Rejoindre le serveur Discord**, visible par les autres. Le nom d’un jeu, un Content ID, un
+nom de fichier ou un chemin n’y apparaissent **jamais**. L’activité se voit selon tes réglages de confidentialité de
+Discord.
+
+Pour la cacher : **Paramètres › Général › Afficher mon activité sur Discord**, puis **Enregistrer**. Sans Discord, PKG
+Express fonctionne normalement.
+
 ## En cas de problème
 
 | Problème | Solution |
 |---|---|
 | « Ce dossier est vide », « Ce dossier est introuvable » ou « ne contient que des fichiers système » | Choisis le dossier qui contient `PARAM.SFO` (par exemple `PS3_GAME`), ou celui qui contient `PS3_GAME`. |
-| Rien ne se passe quand tu glisses quelque chose sur la fenêtre | Glisse un seul dossier : ni un fichier, ni une archive `.zip`, ni plusieurs éléments à la fois. Si **Déposer n’importe où** est désactivé (Paramètres › Général), dépose-le sur la zone de l’accueil. Pendant un emballage, aucun dossier n’est accepté. |
+| Rien ne se passe quand tu glisses quelque chose sur la fenêtre | Glisse un seul dossier : ni un fichier, ni une archive `.zip`, ni plusieurs éléments à la fois. Si **Déposer n’importe où** est désactivé (Paramètres › Général), dépose-le sur la zone de l’accueil. Pendant un emballage, ou quand une carte est ouverte (question, aperçu d’une image…), aucun dossier n’est accepté. |
 | « Ce dossier contient un lien symbolique, une jonction ou un fichier en ligne (OneDrive…) » | PkgLens refuse d’emballer ces éléments : copie le jeu dans un dossier ordinaire du PC, hors de OneDrive. |
 | **Continuer** reste grisé sur l’étiquette | Le message sous le Content ID dit ce qui ne va pas : il faut 36 caractères au format `XX0000-TITLEID00_00-NOMDUPAQUET00000`. Le dossier d’installation est obligatoire : 32 caractères au plus, seulement des lettres sans accent, des chiffres, `_` et `-`. Avec le DRM **Autre valeur…**, saisis un nombre (3, ou 0x3). Une ligne bloquante de l’inspection empêche aussi de continuer. |
 | L’inspection signale « ELF non signé » ou « licence (RAP) nécessaire » pour `EBOOT.BIN` | PKG Express emballe l’EBOOT tel quel, sans le re-signer. Pour « ELF non signé », l’EBOOT doit être fake-signé avant l’emballage ; pour « licence (RAP) nécessaire », le fichier RAP du jeu doit être sur la console. |
+| « … est introuvable dans le dossier « Audio » de PKG Express : réinstalle l’application. » quand tu écoutes `SND0.AT3` | Le dossier `Audio` doit rester à côté de `PKG Express.exe`, avec ses trois fichiers. Retélécharge la dernière version, extrais tout le dossier `PKGExpress-win-x64` et lance l’application depuis ce dossier. |
+| Le bouton de `SND0.AT3` devient rouge, avec un message rouge dans sa ligne | Le message dit pourquoi la musique ne peut pas être jouée (aucune sortie audio, fichier abîmé, format que PKG Express ne sait pas lire…). Un nouveau clic sur le bouton réessaie. |
 | « Le PKG ne peut pas être créé dans le dossier du jeu » | Choisis un autre dossier avec **Parcourir…** : le dossier du jeu n’est jamais modifié. |
 | « Pas assez de place sur le disque de destination » ou « Ce disque est en FAT32 » | Libère de la place, ou choisis un autre emplacement : un disque en FAT32 ne peut pas contenir un fichier de plus de 4 Go. |
 | « Le PKG n’a pas passé la vérification : il n’a pas été gardé. » | Le journal nomme le contrôle en cause (« Contrôle échoué · … »). Le nouveau PKG n’est pas gardé (un fichier du même nom déjà présent reste intact), et ton dossier de jeu n’est pas modifié. |
@@ -251,6 +316,7 @@ Le PKG debug n’est jamais modifié.
 | Message sur le mode passif ou le mode actif pendant l’envoi | Suis le message : il dit s’il faut activer ou désactiver le **Mode passif** dans Paramètres › Envoi FTP. |
 | « Le programme de mise à jour (« PKG Express Update.exe ») est introuvable à côté de l’application » | Remets `PKG Express Update.exe` à côté de `PKG Express.exe`, sans renommer les fichiers, ou retélécharge la dernière version. |
 | « Une mise à jour de PKG Express est en cours d’installation » au lancement | Attends la fin : l’application se relance toute seule. Si la fenêtre de mise à jour affiche une erreur, ferme-la, puis relance l’application. |
+| Ton activité n’apparaît pas sur Discord | L’application Discord doit être ouverte sur le même PC et autoriser le partage de ton activité (dans ses paramètres de confidentialité). Vérifie aussi que **Afficher mon activité sur Discord** est activé (Paramètres › Général). |
 
 Une question ? Rejoins le [serveur Discord](https://discord.gg/TbFYvqsh5z).
 
@@ -269,13 +335,12 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
 
 ## Crédits et licences
 
-- **PKG Express** : © 2026 INF3C7ONxR7. Logiciel libre sous licence **GPL-3.0** ([`LICENSE`](../LICENSE)) : tu peux
-  l’utiliser, l’étudier, le modifier et le redistribuer selon cette licence. Le code source complet est dans ce dépôt,
-  et chaque version publiée a le sien (archives **Source code**).
+- **PKG Express** : © 2026 INF3C7ONxR7. Tous droits réservés.
 
-- **Moteur [PkgLens](https://github.com/primetime43/PkgLens)** (PkgLens.Core 1.1.0, par primetime43, GPL-3.0) : lecture
-  du dossier de jeu, création, vérification et finalisation des PKG. C’est en raison de sa licence que PKG Express est
-  lui aussi sous GPL-3.0.
+- **Moteur [PkgLens](https://github.com/primetime43/PkgLens)** (PkgLens.Core 1.1.0, par primetime43, sous licence
+  GPL-3.0) : lecture du dossier de jeu, création, vérification et finalisation des PKG. Il est utilisé avec
+  l’autorisation écrite de son auteur ; le texte de sa licence est livré avec l’application
+  (`licenses\PkgLens-LICENSE.txt`).
 
 - **[BouncyCastle](https://www.bouncycastle.org)** 2.6.2 (licence de type MIT) et
   **[SharpCompress](https://github.com/adamhathcock/sharpcompress)** 0.50.0 (MIT), utilisés par PkgLens.Core.
@@ -284,11 +349,27 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
   [IBM Plex Mono](https://github.com/IBM/plex) (SIL Open Font License 1.1) ; **icônes**
   [Lucide](https://github.com/lucide-icons/lucide) (ISC, et MIT pour celles issues de Feather).
 
-- Le détail de chaque composant et de sa licence est dans [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md), livré
-  avec l’application.
+- **Décodeur ATRAC3plus** (`Audio\PKG_Express.Atrac3Plus.dll`) : adaptation en C# du décodeur ATRAC3+ de
+  [FFmpeg](https://ffmpeg.org/) 4.4, écrit par Maxim Poliakovski, avec des parties communes de FFmpeg écrites par
+  Maxim Poliakovski, Benjamin Larsson, Michael Niedermayer, Alexandra Hájková et Fabrice Bellard, sous licence GNU LGPL
+  2.1 ou ultérieure. La licence est livrée avec l’application (`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`) et le code
+  source de cette bibliothèque est joint à chaque version (`PKG_Express.Atrac3Plus-source.zip`). Tu peux la remplacer
+  par une version modifiée.
 
-Projet non officiel, sans lien avec Sony. PlayStation et PS3 sont des marques de Sony Interactive Entertainment. RPCS3,
-webMAN MOD et multiMAN sont des projets indépendants de PKG Express.
+- **Codec ATRAC3** (`atrac3.acm`) : codec de Sony.
+
+- **Icônes du menu de la PS3** (`imagefont.bin`, fichier du firmware de la PS3, qui sert à afficher les « emojis » des
+  titres) : propriété de Sony Interactive Entertainment.
+
+- **Logos de GitHub et de Discord** (boutons de la carte « À propos ») : marques de GitHub, Inc. et de Discord Inc.
+  PKG Express n’est ni affilié à GitHub ni à Discord, ni soutenu par eux.
+
+- Le détail de chaque composant (auteurs, copyright, licence) est dans `THIRD-PARTY-NOTICES.md`, livré avec
+  l’application, à côté du dossier `licenses`.
+
+Projet non officiel, sans lien avec Sony Interactive Entertainment. PlayStation et PS3 sont des marques de Sony
+Interactive Entertainment ; ATRAC est une marque de Sony. RPCS3, webMAN MOD et multiMAN sont des projets indépendants
+de PKG Express.
 
 ## Support
 
@@ -306,31 +387,54 @@ CFW or HEN, or debug for the RPCS3 emulator. The interface is available in Frenc
 French: click the gear icon at the top right (**Paramètres**), then **Général**, pick **English** in the **Langue**
 list, and click **Enregistrer**. The interface switches to English right away, without restarting.
 
-**Requirements**: Windows 10 or 11 (64-bit) PC, nothing else to install (the .NET runtime is included). No administrator
-rights are needed, except to install an update when the app is in a protected folder such as `C:\Program Files`.
+**Requirements**: Windows 10 or 11 (64-bit) PC, nothing else to install (the .NET runtime is included, and the ATRAC3
+decoder in the `Audio` folder uses the .NET Framework that comes with Windows). No administrator rights are needed,
+except to install an update when the app is in a protected folder such as `C:\Program Files`.
 
 **Features**: three steps (a folder, a label, a console) · label filled in from `PARAM.SFO` (title, TITLE_ID, version;
-Content ID taken from `PARAM.SFO` or built from the prefix set in the settings (`EP0001` by default), the TITLE_ID,
-and the title, its 36-character format checked as you type) · folder inspection (`PARAM.SFO`, `ICON0.PNG`,
-`PIC1.PNG`, `EBOOT.BIN`, `USRDIR`, `SND0.AT3`) · retail (finalized) PKG for CFW or HEN, or debug PKG for RPCS3 and
-development consoles · end-to-end verification, on by default: package structure, checksums, and every file read back
-from the PKG and compared with the game folder · your game folder is never modified · pause, resume, and cancel · FTP
-upload to the PS3 (webMAN MOD or multiMAN) · debug PKG finalization · history with search and CSV export · light,
-dark, or system theme · signed updates, checked at startup and installed when you ask.
+Content ID taken from `PARAM.SFO` or built from the prefix set in the settings (`EP0001` by default), the TITLE_ID, and
+the title, its 36-character format checked as you type) · PS3 icons in game titles: the “emojis” of a title read from
+`PARAM.SFO` (PS button, flame, trophies…), drawn by the console itself, are shown as on the PS3 (an animated icon stays
+still) · folder inspection (`PARAM.SFO`, `ICON0.PNG`, `PIC1.PNG`, `EBOOT.BIN`, `USRDIR`, `SND0.AT3`), with `ICON0.PNG`
+and `PIC1.PNG` thumbnails that open in a larger view and a play/pause button for the menu music (`SND0.AT3`, ATRAC3 or
+ATRAC3plus) · retail (finalized) PKG for CFW or HEN, or debug PKG for RPCS3 and development consoles · end-to-end
+verification, on by default: package structure, checksums, and every file read back from the PKG and compared with the
+game folder · your game folder is never modified · pause, resume, and cancel · FTP upload to the PS3 (webMAN MOD or
+multiMAN) · debug PKG finalization · history with search and CSV export · light, dark, or system theme · signed updates,
+checked at startup and installed when you ask · Discord activity · keyboard shortcuts with a blue focus outline, and
+names and announcements for screen readers such as Windows Narrator.
+
+**Keyboard**: **Ctrl+O** chooses a game folder from any screen (except while packing or when a card is open). **Enter**
+runs the screen’s main action (**Choose a folder**, **Continue**, **Create the PKG**, **View the PKG**, **Open folder**,
+or **Save**), or presses the focused button. **Esc** goes back to the previous screen (never while packing) and closes
+a card without doing anything; during an FTP upload, it cancels the upload, like **Cancel upload**. **Tab** and
+**Shift+Tab** move between controls; on the History screen, **Ctrl+F** moves to the search box; in the packing log,
+**Ctrl+C** copies the whole log. On buttons, switches and choices, the blue outline appears once you use the keyboard,
+as elsewhere in Windows; a text box shows it as soon as it has the focus, even after a click, and a drop-down list while
+it is open.
+
+**Discord activity**: with the Discord app open on the PC, your Discord profile can show the current screen and the
+number of PKGs created (never a game name, Content ID, file name, or path), with a **Join the Discord server** button.
+To hide it: Settings › General › **Show my activity on Discord**, then **Save**.
 
 **Install**: download **`PKGExpress-win-x64.zip`** from the
-[latest release](https://github.com/INF3CONxR7/PKG_Express/releases/latest) (not the `.sig` file, used by the updater,
-nor the Source code archives), extract it wherever you like to get the **`PKGExpress-win-x64`** folder, keep
-`PKG Express.exe` and `PKG Express Update.exe` together without renaming them, and run **`PKG Express.exe`**. The
-executables are not Authenticode-signed, so Windows SmartScreen may show “Windows protected your PC”: click **More
-info**, then **Run anyway**.
+[latest release](https://github.com/INF3CONxR7/PKG_Express/releases/latest). You don’t need the other files: the `.sig`
+file is used by the updater, `PKG_Express.Atrac3Plus-source.zip` holds the source code of the ATRAC3plus decoder (LGPL
+license), and the Source code archives that GitHub adds to every release only contain this page. Extract the zip
+wherever you like to get the **`PKGExpress-win-x64`** folder, keep it as is with its `Audio` and `licenses` subfolders,
+without renaming any file, and run **`PKG Express.exe`** from this folder. If the app reports that a file can’t be found
+in its `Audio` folder, download the latest release again and extract the whole folder. The executables are not
+Authenticode-signed, so Windows SmartScreen may show “Windows protected your PC”: click **More info**, then **Run
+anyway**.
 
 **Create a PKG**: drop the game folder (the one that contains `PARAM.SFO`, for example `PS3_GAME`) on the window or
-click **Choose a folder** (Ctrl + O), check the label
-(Content ID: 36 characters, `XX0000-TITLEID00_00-PACKAGENAME00000`),
-click **Continue**, choose the console (**PS3 with CFW or HEN** for a retail PKG, **RPCS3 or debug console** for a
-debug PKG), click **Create the PKG**, then **View the PKG** at 100%. By default, the PKG is created next to the game
-folder, which is never modified. A PKG that fails verification isn’t kept.
+click **Choose a folder** (Ctrl + O), check the label (Content ID: 36 characters,
+`XX0000-TITLEID00_00-PACKAGENAME00000`), click **Continue**, choose the console (**PS3 with CFW or HEN** for a retail
+PKG, **RPCS3 or debug console** for a debug PKG), click **Create the PKG**, then **View the PKG** at 100%. By default,
+the PKG is created next to the game folder, which is never modified. A PKG that fails verification isn’t kept. On the
+label screen, in the **Folder inspection** card, click the `ICON0.PNG` or `PIC1.PNG` thumbnail to enlarge it, or the
+round button next to `SND0.AT3` to play or pause the menu music (played once, without looping; it stops when you leave
+the label screen or change folders).
 
 **Install the PKG**: copy it to the root of a FAT32 USB drive, plug the drive into the PS3 (CFW or HEN), and install it
 from the Package Manager. A FAT32 drive can’t hold a file over 4 GB: send larger PKGs over FTP to the console’s hard
@@ -360,11 +464,20 @@ history and the update log in `%LocalAppData%\PKG Express`, and the update worki
 can delete this key and these folders too; your PKGs, their `.json` label copies, and your CSV exports stay where you
 saved them.
 
-**Licenses**: PKG Express is free software under the GPL-3.0, because it uses the
-[PkgLens](https://github.com/primetime43/PkgLens) engine by primetime43; the full source code is in this repository.
-Third-party components are listed in [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md). Unofficial project, not
-affiliated with Sony. PlayStation and PS3 are trademarks of Sony Interactive Entertainment. RPCS3, webMAN MOD, and
-multiMAN are independent projects, not part of PKG Express.
+**Credits and licenses**: PKG Express: © 2026 INF3C7ONxR7. All rights reserved. The
+[PkgLens](https://github.com/primetime43/PkgLens) engine (PkgLens.Core, by primetime43, licensed under the GPL-3.0) is
+used with the written permission of its author; its license ships with the app (`licenses\PkgLens-LICENSE.txt`). The
+ATRAC3plus decoder (`Audio\PKG_Express.Atrac3Plus.dll`) is a C# adaptation of FFmpeg’s ATRAC3+ decoder, written by Maxim
+Poliakovski, with shared FFmpeg code by Maxim Poliakovski, Benjamin Larsson, Michael Niedermayer, Alexandra Hájková, and
+Fabrice Bellard, licensed under the GNU LGPL 2.1 or later: its license ships with the app
+(`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`), its source code is attached to every release
+(`PKG_Express.Atrac3Plus-source.zip`), and you can replace it with a modified version. ATRAC3 codec (`atrac3.acm`):
+Sony’s codec. PS3 menu icons (`imagefont.bin`, a PS3 firmware file used to show the “emojis” of titles): property of
+Sony Interactive Entertainment. The other components (BouncyCastle, SharpCompress, the Space Grotesk and IBM Plex Mono
+fonts, Lucide icons, GitHub and Discord logos) and their licenses are listed in `THIRD-PARTY-NOTICES.md`, shipped with
+the app. Unofficial project, not affiliated with Sony Interactive Entertainment. PlayStation and PS3 are trademarks of
+Sony Interactive Entertainment; ATRAC is a trademark of Sony. RPCS3, webMAN MOD, and multiMAN are independent projects,
+not part of PKG Express.
 
 **Support**: [Discord](https://discord.gg/TbFYvqsh5z) · [Ko-fi](https://ko-fi.com/INF3C7ONxR7) · Developed by
 **INF3C7ONxR7**.
