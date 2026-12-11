@@ -94,10 +94,9 @@
 ## Installation
 
 1. Ouvre la [dernière version](https://github.com/INF3CONxR7/PKG_Express/releases/latest) et télécharge
-   **`PKGExpress-win-x64.zip`**. Les autres fichiers de la version sont inutiles pour utiliser l’application : le
-   fichier `.zip.sig` sert au programme de mise à jour, et `PKG_Express.Atrac3Plus-source.zip` contient les sources du
-   décodeur ATRAC3plus (licence LGPL). Les archives **Source code**, que GitHub ajoute à chaque version, ne contiennent
-   que cette page.
+   **`PKGExpress-win-x64.zip`**. L’autre fichier de la version, `PKGExpress-win-x64.zip.sig`, sert au programme de
+   mise à jour : inutile de le télécharger. Les archives **Source code**, que GitHub ajoute à chaque version, ne
+   contiennent que cette page.
 
 2. Extrais l’archive à l’endroit de ton choix, par exemple dans Documents ou sur le Bureau : tu obtiens le dossier
    **`PKGExpress-win-x64`**. Garde-le tel quel, avec ses sous-dossiers `Audio` et `licenses`, sans renommer ses
@@ -352,9 +351,8 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
 - **Décodeur ATRAC3plus** (`Audio\PKG_Express.Atrac3Plus.dll`) : adaptation en C# du décodeur ATRAC3+ de
   [FFmpeg](https://ffmpeg.org/) 4.4, écrit par Maxim Poliakovski, avec des parties communes de FFmpeg écrites par
   Maxim Poliakovski, Benjamin Larsson, Michael Niedermayer, Alexandra Hájková et Fabrice Bellard, sous licence GNU LGPL
-  2.1 ou ultérieure. La licence est livrée avec l’application (`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`) et le code
-  source de cette bibliothèque est joint à chaque version (`PKG_Express.Atrac3Plus-source.zip`). Tu peux la remplacer
-  par une version modifiée.
+  2.1 ou ultérieure. La licence est livrée avec l’application (`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`). Cette
+  bibliothèque est un fichier à part : tu peux la remplacer par une version modifiée.
 
 - **Codec ATRAC3** (`atrac3.acm`) : codec de Sony.
 
@@ -419,8 +417,8 @@ To hide it: Settings › General › **Show my activity on Discord**, then **Sav
 
 **Install**: download **`PKGExpress-win-x64.zip`** from the
 [latest release](https://github.com/INF3CONxR7/PKG_Express/releases/latest). You don’t need the other files: the `.sig`
-file is used by the updater, `PKG_Express.Atrac3Plus-source.zip` holds the source code of the ATRAC3plus decoder (LGPL
-license), and the Source code archives that GitHub adds to every release only contain this page. Extract the zip
+file is used by the updater, and the Source code archives that GitHub adds to every release only contain this page.
+Extract the zip
 wherever you like to get the **`PKGExpress-win-x64`** folder, keep it as is with its `Audio` and `licenses` subfolders,
 without renaming any file, and run **`PKG Express.exe`** from this folder. If the app reports that a file can’t be found
 in its `Audio` folder, download the latest release again and extract the whole folder. The executables are not
@@ -470,8 +468,8 @@ used with the written permission of its author; its license ships with the app (
 ATRAC3plus decoder (`Audio\PKG_Express.Atrac3Plus.dll`) is a C# adaptation of FFmpeg’s ATRAC3+ decoder, written by Maxim
 Poliakovski, with shared FFmpeg code by Maxim Poliakovski, Benjamin Larsson, Michael Niedermayer, Alexandra Hájková, and
 Fabrice Bellard, licensed under the GNU LGPL 2.1 or later: its license ships with the app
-(`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`), its source code is attached to every release
-(`PKG_Express.Atrac3Plus-source.zip`), and you can replace it with a modified version. ATRAC3 codec (`atrac3.acm`):
+(`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`), and as a separate file it can be replaced with a modified version.
+ATRAC3 codec (`atrac3.acm`):
 Sony’s codec. PS3 menu icons (`imagefont.bin`, a PS3 firmware file used to show the “emojis” of titles): property of
 Sony Interactive Entertainment. The other components (BouncyCastle, SharpCompress, the Space Grotesk and IBM Plex Mono
 fonts, Lucide icons, GitHub and Discord logos) and their licenses are listed in `THIRD-PARTY-NOTICES.md`, shipped with
