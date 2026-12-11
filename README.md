@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Logo de PKG Express" width="128">
+  <img src="https://zupimages.net/up/26/50/gkv5.png" alt="Logo de PKG Express" width="128">
 </p>
 
 <h1 align="center">PKG Express</h1>
@@ -83,10 +83,10 @@
 ## Aperçu
 
 <p align="center">
-  <img src="apercu-accueil.png" alt="Accueil : glisse ton dossier de jeu" width="49%">
-  <img src="apercu-etiquette.png" alt="Étiquette remplie depuis PARAM.SFO, et inspection du dossier avec les miniatures d’ICON0.PNG et de PIC1.PNG" width="49%">
-  <img src="apercu-emballage.png" alt="Emballage terminé, avec le journal" width="49%">
-  <img src="apercu-termine.png" alt="PKG prêt à installer, avec ses trois vérifications" width="49%">
+  <img src="Aper%C3%A7u/apercu-accueil.png" alt="Accueil : glisse ton dossier de jeu" width="49%">
+  <img src="Aper%C3%A7u/apercu-etiquette.png" alt="Étiquette remplie depuis PARAM.SFO, et inspection du dossier avec les miniatures d’ICON0.PNG et de PIC1.PNG" width="49%">
+  <img src="Aper%C3%A7u/apercu-emballage.png" alt="Emballage terminé, avec le journal" width="49%">
+  <img src="Aper%C3%A7u/apercu-termine.png" alt="PKG prêt à installer, avec ses trois vérifications" width="49%">
 </p>
 
 <p align="center"><i>Captures faites avec un jeu d’exemple.</i></p>
