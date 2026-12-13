@@ -99,26 +99,20 @@
    contiennent que cette page.
 
 2. Extrais l’archive à l’endroit de ton choix, par exemple dans Documents ou sur le Bureau : tu obtiens le dossier
-   **`PKGExpress-win-x64`**. Garde-le tel quel, avec ses sous-dossiers `Audio` et `licenses`, sans renommer ses
-   fichiers : `PKG Express Update.exe` installe les mises à jour, et le dossier `Audio` sert à écouter la musique du
-   menu des jeux.
+   **`PKGExpress-win-x64`**. Garde-le tel quel, avec ses sous-dossiers `Audio` et `Update`, sans renommer ses
+   fichiers : le dossier `Audio` sert à écouter la musique du menu des jeux, et le dossier `Update` contient le
+   programme de mise à jour, `PKG Express Update.exe`, qui installe les nouvelles versions.
 
    ```
    PKGExpress-win-x64\
    ├─ PKG Express.exe                          l’application
-   ├─ PKG Express Update.exe                   programme de mise à jour
    ├─ LICENSE                                  licence de PKG Express
-   ├─ THIRD-PARTY-NOTICES.md                   composants repris et leurs licences
    ├─ Audio\
    │  ├─ PKG Express Audio.exe                 décodeur ATRAC3 (écoute de SND0.AT3)
    │  ├─ atrac3.acm                            codec ATRAC3 de Sony
    │  └─ PKG_Express.Atrac3Plus.dll            décodeur ATRAC3plus
-   └─ licenses\
-      ├─ BouncyCastle-LICENSE.md               licence de BouncyCastle
-      ├─ IBMPlexMono-OFL.txt                   licence de la police IBM Plex Mono
-      ├─ PKG_Express.Atrac3Plus-LICENSE.txt    licence LGPL du décodeur ATRAC3plus
-      ├─ PkgLens-LICENSE.txt                   licence GPL-3.0 du moteur PkgLens.Core
-      └─ SpaceGrotesk-OFL.txt                  licence de la police Space Grotesk
+   └─ Update\
+      └─ PKG Express Update.exe                programme de mise à jour
    ```
 
 3. Lance **`PKG Express.exe`** depuis ce dossier. L’application s’ouvre en français : pour changer de langue, clique
@@ -277,8 +271,9 @@ détail de chaque élément (chemin d’un PKG, résultat d’une vérification,
   propose que les versions finales ; le canal **Bêta** propose aussi les préversions.
 
 - Si une nouvelle version est trouvée, **« Mise à jour X.Y.Z disponible »** apparaît en haut à droite. Un clic, puis
-  **Installer maintenant** : PKG Express se ferme, le programme de mise à jour (`PKG Express Update.exe`) télécharge la
-  version, l’installe en gardant une sauvegarde pour revenir en arrière en cas d’erreur, puis relance l’application.
+  **Installer maintenant** : PKG Express se ferme, le programme de mise à jour (`Update\PKG Express Update.exe`)
+  télécharge la version, l’installe en gardant une sauvegarde pour revenir en arrière en cas d’erreur, puis relance
+  l’application.
 
 - Chaque version est **signée** : une version dont la signature est absente ou invalide est refusée.
 
@@ -313,7 +308,8 @@ Express fonctionne normalement.
 | « La PS3 ne répond pas » ou « La PS3 refuse la connexion » | Vérifie que la PS3 est allumée, sur le même réseau que le PC, avec webMAN MOD ou multiMAN lancé. Vérifie aussi l’adresse IP et le port (souvent 21) dans Paramètres › Envoi FTP : **Tester** essaie l’adresse tapée, mais l’envoi utilise celle qui est enregistrée. |
 | « refuse la connexion anonyme » | Un mot de passe FTP est peut-être réglé dans webMAN MOD ou multiMAN. PKG Express se connecte toujours en anonyme : la console doit l’accepter. |
 | Message sur le mode passif ou le mode actif pendant l’envoi | Suis le message : il dit s’il faut activer ou désactiver le **Mode passif** dans Paramètres › Envoi FTP. |
-| « Le programme de mise à jour (« PKG Express Update.exe ») est introuvable à côté de l’application » | Remets `PKG Express Update.exe` à côté de `PKG Express.exe`, sans renommer les fichiers, ou retélécharge la dernière version. |
+| « Le programme de mise à jour (« PKG Express Update.exe ») est introuvable dans le dossier « Update » de l’application » | Remets le dossier `Update`, avec `PKG Express Update.exe`, à côté de `PKG Express.exe`, sans renommer les fichiers, ou retélécharge la dernière version et extrais tout le dossier `PKGExpress-win-x64`. |
+| Après une mise à jour, `PKG Express Update.exe`, `THIRD-PARTY-NOTICES.md` et un dossier `licenses` restent à côté de `PKG Express.exe` | Ils viennent d’une version précédente : le programme de mise à jour est maintenant dans le dossier `Update`. `THIRD-PARTY-NOTICES.md` et `licenses` ne servent plus : tu peux les supprimer. Supprime ce `PKG Express Update.exe` seulement si le dossier `Update` contient lui aussi `PKG Express Update.exe` ; sinon (mise à jour interrompue), garde-le : c’est lui qui répare l’application à la mise à jour suivante. |
 | « Une mise à jour de PKG Express est en cours d’installation » au lancement | Attends la fin : l’application se relance toute seule. Si la fenêtre de mise à jour affiche une erreur, ferme-la, puis relance l’application. |
 | Ton activité n’apparaît pas sur Discord | L’application Discord doit être ouverte sur le même PC et autoriser le partage de ton activité (dans ses paramètres de confidentialité). Vérifie aussi que **Afficher mon activité sur Discord** est activé (Paramètres › Général). |
 
@@ -338,8 +334,7 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
 
 - **Moteur [PkgLens](https://github.com/primetime43/PkgLens)** (PkgLens.Core 1.1.0, par primetime43, sous licence
   GPL-3.0) : lecture du dossier de jeu, création, vérification et finalisation des PKG. Il est utilisé avec
-  l’autorisation écrite de son auteur ; le texte de sa licence est livré avec l’application
-  (`licenses\PkgLens-LICENSE.txt`).
+  l’autorisation écrite de son auteur.
 
 - **[BouncyCastle](https://www.bouncycastle.org)** 2.6.2 (licence de type MIT) et
   **[SharpCompress](https://github.com/adamhathcock/sharpcompress)** 0.50.0 (MIT), utilisés par PkgLens.Core.
@@ -351,8 +346,7 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
 - **Décodeur ATRAC3plus** (`Audio\PKG_Express.Atrac3Plus.dll`) : adaptation en C# du décodeur ATRAC3+ de
   [FFmpeg](https://ffmpeg.org/) 4.4, écrit par Maxim Poliakovski, avec des parties communes de FFmpeg écrites par
   Maxim Poliakovski, Benjamin Larsson, Michael Niedermayer, Alexandra Hájková et Fabrice Bellard, sous licence GNU LGPL
-  2.1 ou ultérieure. La licence est livrée avec l’application (`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`). Cette
-  bibliothèque est un fichier à part : tu peux la remplacer par une version modifiée.
+  2.1 ou ultérieure. Cette bibliothèque est un fichier à part : tu peux la remplacer par une version modifiée.
 
 - **Codec ATRAC3** (`atrac3.acm`) : codec de Sony.
 
@@ -361,9 +355,6 @@ fichiers. Tes PKG, leurs copies d’étiquette `.json` et tes exports CSV resten
 
 - **Logos de GitHub et de Discord** (boutons de la carte « À propos ») : marques de GitHub, Inc. et de Discord Inc.
   PKG Express n’est ni affilié à GitHub ni à Discord, ni soutenu par eux.
-
-- Le détail de chaque composant (auteurs, copyright, licence) est dans `THIRD-PARTY-NOTICES.md`, livré avec
-  l’application, à côté du dossier `licenses`.
 
 Projet non officiel, sans lien avec Sony Interactive Entertainment. PlayStation et PS3 sont des marques de Sony
 Interactive Entertainment ; ATRAC est une marque de Sony. RPCS3, webMAN MOD et multiMAN sont des projets indépendants
@@ -419,8 +410,9 @@ To hide it: Settings › General › **Show my activity on Discord**, then **Sav
 [latest release](https://github.com/INF3CONxR7/PKG_Express/releases/latest). You don’t need the other files: the `.sig`
 file is used by the updater, and the Source code archives that GitHub adds to every release only contain this page.
 Extract the zip
-wherever you like to get the **`PKGExpress-win-x64`** folder, keep it as is with its `Audio` and `licenses` subfolders,
-without renaming any file, and run **`PKG Express.exe`** from this folder. If the app reports that a file can’t be found
+wherever you like to get the **`PKGExpress-win-x64`** folder, keep it as is with its `Audio` and `Update` subfolders
+(`Update` holds the updater, `PKG Express Update.exe`), without renaming any file, and run **`PKG Express.exe`** from
+this folder. If the app reports that a file can’t be found
 in its `Audio` folder, download the latest release again and extract the whole folder. The executables are not
 Authenticode-signed, so Windows SmartScreen may show “Windows protected your PC”: click **More info**, then **Run
 anyway**.
@@ -453,9 +445,12 @@ as soon as it’s verified. The connection is anonymous: no password is asked fo
 **Updates**: the app checks GitHub at startup (**Check at startup**, on by default) or when you click **Check**, both in
 Settings › **Updates**. The **Stable** channel (the default) offers only final releases; **Beta** also offers
 pre-releases. When a new version is found, click **“Update X.Y.Z available”** at the top right, then **Install now**:
-PKG Express closes, and the updater (`PKG Express Update.exe`) downloads and installs the new version, keeping a backup
-to roll back if anything goes wrong, then restarts the app. Every release is signed: a release whose signature is
-missing or invalid is refused.
+PKG Express closes, and the updater (`Update\PKG Express Update.exe`) downloads and installs the new version, keeping a
+backup to roll back if anything goes wrong, then restarts the app. Every release is signed: a release whose signature
+is missing or invalid is refused. If `PKG Express Update.exe`, `THIRD-PARTY-NOTICES.md`, and a `licenses` folder are
+left next to `PKG Express.exe` after an update, they come from an earlier version. `THIRD-PARTY-NOTICES.md` and
+`licenses` are no longer used: you can delete them. Delete that `PKG Express Update.exe` only if the `Update` folder
+also contains `PKG Express Update.exe`; otherwise (interrupted update), keep it: it repairs the app at the next update.
 
 **Uninstall**: delete the app folder. Settings are in the registry key `HKEY_CURRENT_USER\Software\PKGExpress`, the
 history and the update log in `%LocalAppData%\PKG Express`, and the update working files in `%TEMP%\PKGExpress`. You
@@ -464,17 +459,18 @@ saved them.
 
 **Credits and licenses**: PKG Express: © 2026 INF3C7ONxR7. All rights reserved. The
 [PkgLens](https://github.com/primetime43/PkgLens) engine (PkgLens.Core, by primetime43, licensed under the GPL-3.0) is
-used with the written permission of its author; its license ships with the app (`licenses\PkgLens-LICENSE.txt`). The
-ATRAC3plus decoder (`Audio\PKG_Express.Atrac3Plus.dll`) is a C# adaptation of FFmpeg’s ATRAC3+ decoder, written by Maxim
-Poliakovski, with shared FFmpeg code by Maxim Poliakovski, Benjamin Larsson, Michael Niedermayer, Alexandra Hájková, and
-Fabrice Bellard, licensed under the GNU LGPL 2.1 or later: its license ships with the app
-(`licenses\PKG_Express.Atrac3Plus-LICENSE.txt`), and as a separate file it can be replaced with a modified version.
-ATRAC3 codec (`atrac3.acm`):
-Sony’s codec. PS3 menu icons (`imagefont.bin`, a PS3 firmware file used to show the “emojis” of titles): property of
-Sony Interactive Entertainment. The other components (BouncyCastle, SharpCompress, the Space Grotesk and IBM Plex Mono
-fonts, Lucide icons, GitHub and Discord logos) and their licenses are listed in `THIRD-PARTY-NOTICES.md`, shipped with
-the app. Unofficial project, not affiliated with Sony Interactive Entertainment. PlayStation and PS3 are trademarks of
-Sony Interactive Entertainment; ATRAC is a trademark of Sony. RPCS3, webMAN MOD, and multiMAN are independent projects,
+used with the written permission of its author. The ATRAC3plus decoder (`Audio\PKG_Express.Atrac3Plus.dll`) is a C#
+adaptation of FFmpeg’s ATRAC3+ decoder, written by Maxim Poliakovski, with shared FFmpeg code by Maxim Poliakovski,
+Benjamin Larsson, Michael Niedermayer, Alexandra Hájková, and Fabrice Bellard, licensed under the GNU LGPL 2.1 or later;
+as a separate file, it can be replaced with a modified version. ATRAC3 codec (`atrac3.acm`): Sony’s codec. PS3 menu
+icons (`imagefont.bin`, a PS3 firmware file used to show the “emojis” of titles): property of Sony Interactive
+Entertainment. Other components: [BouncyCastle](https://www.bouncycastle.org) (MIT-style license) and
+[SharpCompress](https://github.com/adamhathcock/sharpcompress) (MIT), used by PkgLens.Core; the
+[Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [IBM Plex Mono](https://github.com/IBM/plex) fonts
+(SIL Open Font License 1.1); [Lucide](https://github.com/lucide-icons/lucide) icons (ISC, and MIT for those derived
+from Feather); GitHub and Discord logos (trademarks of GitHub, Inc. and Discord Inc.). Unofficial project, not
+affiliated with Sony Interactive Entertainment. PlayStation and PS3 are trademarks of Sony Interactive Entertainment;
+ATRAC is a trademark of Sony. RPCS3, webMAN MOD, and multiMAN are independent projects,
 not part of PKG Express.
 
 **Support**: [Discord](https://discord.gg/TbFYvqsh5z) · [Ko-fi](https://ko-fi.com/INF3C7ONxR7) · Developed by
